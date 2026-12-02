@@ -171,20 +171,27 @@ function Bridge({ rows, c }: { rows: R[]; c: Extract<Chart, { kind: "bridge" }> 
   const use = rows.filter((r) => !c.typeCol || !c.skip.includes(r[c.typeCol]));
   const b = use.map((r) => num(r[c.before])), a = use.map((r) => num(r[c.after]));
   const start = b.reduce((x, y) => x + y, 0), end = a.reduce((x, y) => x + y, 0);
+  // running total built in a plain loop: React's compiler rules forbid reassigning it inside .map()
+  const changes = use.map((r, i) => ({ label: r[c.label], d: a[i] - b[i] })).filter((s) => Math.abs(s.d) > 1e-9);
+  const steps: Step[] = [];
   let run = start;
-  const steps = use.map((r, i) => ({ label: r[c.label], d: a[i] - b[i] })).filter((s) => Math.abs(s.d) > 1e-9)
-    .map((s) => { const f = run; run += s.d; return { label: s.label, from: f, to: run, total: false, x: s.d }; });
+  for (const s of changes) {
+    steps.push({ label: s.label, from: run, to: run + s.d, total: false, x: s.d });
+    run += s.d;
+  }
   const bars: Step[] = [{ label: c.startLabel, from: 0, to: start, total: true, x: start }, ...steps, { label: c.endLabel, from: 0, to: end, total: true, x: end }];
   return <StepBars bars={bars} unit={c.unit} title={c.title} />;
 }
 
 /** First row = starting total, last row = ending total, rows between = changes. */
 function Waterfall({ rows, c }: { rows: R[]; c: Extract<Chart, { kind: "waterfall" }> }) {
+  const bars: Step[] = [];
   let run = 0;
-  const bars = rows.map((r, i) => {
+  rows.forEach((r, i) => {
     const x = num(r[c.value]), total = i === 0 || i === rows.length - 1;
-    const from = total ? 0 : run, to = total ? x : run + x; run = to;
-    return { label: r[c.label], from, to, total, x };
+    const from = total ? 0 : run, to = total ? x : run + x;
+    bars.push({ label: r[c.label], from, to, total, x });
+    run = to;
   });
   return <StepBars bars={bars} unit={c.unit} title={c.title} />;
 }
