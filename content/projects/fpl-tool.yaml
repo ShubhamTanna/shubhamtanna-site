@@ -1,0 +1,57 @@
+# Tier 2: short page. Source: fpl-tool repo, portfolio/facts.md (snapshot 2 Dec 2026, data after GW12).
+# Every number is in facts.md. The app itself is on Streamlit Community Cloud and sleeps when idle.
+
+slug: fpl-tool
+rank: 4.5
+tier: 2
+type: analytics
+origin: personal
+section: Analytics & ML
+title: FPL Tool
+cardTitle: "FPL Tool: picking a fantasy team on numbers"
+cardLine: Expected points for every Premier League player, a transfer optimiser and a team grade, for any FPL team. Every model change has to beat a past season first.
+hero:
+  value: "+10.0"
+  label: points a gameweek over points-per-game, 3 past seasons
+year: "2026"
+team: Solo
+tools:
+  - Python
+  - pandas
+  - PuLP
+  - Streamlit
+  - GitHub Actions
+answer: "The model ranks players better than points-per-game in every season I tested, by a modest margin. My own two scouting rules did not beat the official fixture difficulty, and the page says so."
+stats:
+  - value: "675"
+    label: players projected, 8 gameweeks ahead
+  - value: 3 of 13
+    label: model changes kept after testing
+  - value: "83,035"
+    label: player-gameweeks replayed, 2023-24 to 2025-26
+problem: "I play Fantasy Premier League and kept making transfers on hunches. I wanted each decision to rest on a number I could check, and to know whether my own rules of thumb actually work."
+did:
+  - Built expected points for every player and fixture from nine parts (minutes, goals, assists, clean sheet, goals conceded, saves, defensive actions, bonus, cards), scored with FPL's own rules.
+  - Wrote a mixed-integer optimiser that picks transfers, XI, captain and chip timing within budget and the game's rules. A transfer has to add at least 2 expected points, or it rolls.
+  - Replayed three past seasons week by week, using only data from before each gameweek. Tuned on two seasons, accepted or rejected changes on the third. Kept 3 of 13.
+  - Tested my own two scouting rules the same way, then published the result. Data refreshes every morning through GitHub Actions, on free data only.
+story:
+  title: My own rule, tested and found wanting
+  text: "I bought Thierno Barry in GW1 of 2026-27 on one rule: high xG, few goals, secure minutes, low ownership. Replayed over three seasons, the rule's 308 picks scored +1.81 points over the next five gameweeks against all secure attackers. Against equally good attackers who were already scoring, the gain was +0.26, inside the noise. It finds good players. The 'goals are due' part adds nothing I could measure."
+skills:
+  - Forecasting
+  - Optimisation
+  - Backtesting
+  - Data pipelines
+links: []
+charts:
+  - kind: bar
+    file: chart-1.csv
+    title: The model's best XI beat points-per-game in every season
+    label: season
+    value: extra_points
+    unit: ""
+    highlight: 2025-26
+    note: Extra actual points per gameweek from the 11 players the model ranks highest, over the 11 with the best points-per-game. 2025-26 was the hold-out, never tuned on; 2026-27 is live and partial.
+demo: https://tanna-fpl-tool.streamlit.app/
+code: https://github.com/ShubhamTanna/fpl-tool
