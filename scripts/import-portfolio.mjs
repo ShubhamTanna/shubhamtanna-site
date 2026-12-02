@@ -23,6 +23,7 @@ const SOURCES = {
   "compiler-lab": ["shift-reduce-parser"], "autobot": ["autobot-ros2-simulation"], "breakout": ["tilt-breakout-arduino"],
   "decoding-winger-playstyles": ["decoding-winger-playstyles"],
   "job-watcher": ["job-watcher"],
+  "fpl-tool": ["fpl-tool"],
 };
 
 const args = process.argv.slice(2);
