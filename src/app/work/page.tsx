@@ -31,7 +31,7 @@ export default function WorkPage() {
               return (
                 <li key={p.slug}>
                   <b>{p.code ? <a href={p.code} target="_blank" rel="noopener">{p.cardTitle}</a> : p.cardTitle}</b>
-                  <p>{p.cardLine}{p.demo && <> <a className="demo" href={p.demo} target="_blank" rel="noopener">Live demo (may take ~30 s to wake) ↗</a></>}</p>
+                  <p>{p.cardLine}{p.demo && <> <a className="demo" href={p.demo} target="_blank" rel="noopener">{p.demoLabel ?? "Live demo (may take ~30 s to wake)"} ↗</a></>}</p>
                   <span>{p.year} · {p.team} · {originLabel(p)}</span>
                 </li>
               );

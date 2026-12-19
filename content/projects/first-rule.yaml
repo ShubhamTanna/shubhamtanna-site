@@ -1,0 +1,126 @@
+# Tier 1: full page. Source: handoff doc entry + case-studies/first-rule/portfolio/facts.md (19 Dec 2026).
+# The pack lives in case-studies/first-rule because the first-rule code repo stays as submitted until judging is over.
+# Every number is in facts.md. Never say winner or finalist unless announced. Box entries: direction only, never a size.
+# Say "balls won back" and "box entries conceded", never "regains" or "xT"; never "proves", "every decision" or "works live".
+
+slug: first-rule
+rank: 3.75
+tier: 1
+type: analytics
+origin: personal
+originNote: Analytics Cup 2.0 entry
+section: Analytics & ML
+title: "The First Rule of Losing the Ball: pricing pressing and positioning decisions"
+cardTitle: The First Rule of Losing the Ball
+cardLine: Built a free tool that tells a coach, for any moment in 20 A-League matches, whether his players should have pressed or run back, and what the right choice was worth.
+hero:
+  value: Press with 2
+  label: in midfield. Get back everywhere else.
+year: "2026"
+team: Solo
+tools:
+  - Python
+  - Tracking data
+  - Body-pose data
+  - Gradient boosting
+stats:
+  - value: "20"
+    label: A-League 2024/25 matches, SkillCorner open data
+  - value: "2,696"
+    label: turnovers priced
+  - value: "8,090"
+    label: settled-defence moments checked
+context: Entry for the SkillCorner x PySport Analytics Cup 2.0 (USA region), submitted 19 Dec 2026; judging pending · Solo · Nov – Dec 2026
+answer: "The right first rule depends on the third: press with two in midfield, get back everywhere else. 61% of turnovers already had the right jobs, and the most common miss is players out of the play who should have got back. No team differs from the league, so it's a habit any coach can fix."
+problem: Every coach has a first rule for the moment the ball is lost, counter-press or get back. Does the right answer depend on where you lose it? And in settled defence, what does one player out of place cost?
+did:
+  - "Marginal Presser Value: at each of 2,696 turnovers, gave every defender a job from his reach time (press, get back or out of play), then priced one more presser or one more player back, for each third of the pitch, in balls won back within 5 s and box entries conceded within 10 s."
+  - "Shape Gap: for 8,090 settled moments, tried 80 one-defender moves and kept the one that cut the danger of the next pass most, minus a placebo that removes the luck of picking the best of 80."
+  - "Body-pose data: added where the passer's head points half a second before the pass."
+  - Wrote every test down before running it, checked results on matches the model never saw, and cut what failed.
+results:
+  - caption: What held up
+    columns:
+      - Finding
+      - Result
+    rows:
+      - - "Middle third: second presser"
+        - About 4 more balls won back per 100 turnovers on unseen matches (10.6 in the full sample)
+      - - "Attacking third: one more player back"
+        - About 2 more balls won back, and fewer box entries
+      - - "Own third: one more player back"
+        - Fewer box entries, about 2 fewer balls won back
+      - - Already ideal
+        - 61% of turnovers
+      - - Shape Gap vs real outcomes
+        - Further from the best shape, more box entries (p = 0.003)
+      - - "Passer's head (pose)"
+        - Real receiver ranked first 61% of the time instead of 51%
+    source: facts.md (values.json, checks.json, pose_values.json in the code repo)
+  - caption: Tests kept and cut
+    columns:
+      - Check
+      - Result
+      - Kept?
+    rows:
+      - - Turnover values on unseen matches (leave-one-match-out)
+        - Balls won back held at 0.35× the full-sample size [0.12 to 0.58]; box-entry sizes not confirmed
+        - Kept at the smaller size; box entries as direction only
+      - - Shape Gap against real outcomes (models that never saw the match)
+        - 1.01 more box entries per 100 moments per standard deviation from the best shape [0.35 to 1.67], p = 0.003
+        - Kept
+      - - "Passer's head direction (pose)"
+        - Real receiver ranked first 61% instead of 51% (615 and 664 passes)
+        - Kept
+      - - Press rules in the attacking and own thirds
+        - Not significant
+        - Cut
+      - - 3-second recovery-route engine
+        - Failed its control checks
+        - Cut
+      - - Players facing their own goal start back sooner
+        - p = 0.10
+        - Cut
+      - - Teams differing from the league
+        - None survive about 195 comparisons
+        - Cut
+    source: table.csv
+notes:
+  - Box entries are shown as a direction only. Their size was not confirmed on unseen matches.
+  - I chose the question, made the football and research decisions, and interpreted the results; I used AI assistants extensively to write and check the code under my direction.
+story:
+  title: Three players out of the play
+  text: "At 25:38 against Adelaide United, Brisbane FC lost the ball in the attacking third with three players out of the play. The ideal sends all three back goal-side, each in his own lane. In 100 turnovers like it, that's about 5 more balls won back."
+skills:
+  - Football analytics
+  - Tracking and body-pose data
+  - Regression with clustered errors
+  - Gradient boosting
+  - Counterfactual optimisation
+  - Pre-registered validation
+  - Python package design
+  - Web data visualisation
+links:
+  - label: Video walkthrough
+    href: https://youtu.be/1lOk4QVbnIY
+  - label: Try it in a Colab notebook
+    href: https://colab.research.google.com/github/ShubhamTanna/first-rule/blob/main/notebooks/try_it.ipynb
+lead:
+  kind: video
+  src: /work/first-rule/lead.mp4
+  poster: /work/first-rule/lead-poster.png
+  alt: "Animation of a Brisbane FC turnover at 25:38: each defender's job, then the ideal, with three players sent back goal-side"
+  caption: Brisbane FC lose the ball at 25:38. The ideal sends all three players out of the play back, each in his own lane.
+charts:
+  - kind: bar
+    file: chart-1.csv
+    title: A second presser in midfield wins the ball back most
+    label: pitch_third
+    value: balls_won_back_per_100_turnovers
+    detail: "{extra_player}"
+    unit: ""
+    highlight: Middle third
+    note: Extra balls won back per 100 turnovers, on matches the model never saw (full-sample estimates × 0.35). In your own third, one more player back wins back fewer balls but concedes fewer box entries.
+demo: https://shubhamtanna.github.io/first-rule/
+demoLabel: Live tool
+code: https://github.com/ShubhamTanna/first-rule

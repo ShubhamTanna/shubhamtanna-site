@@ -92,6 +92,7 @@ export const Project = z.object({
   links: z.array(Link).default([]), // other files: decks, Figma, papers
   code: z.string().url().optional(), // GitHub repo, or the project's folder in case-studies
   demo: z.string().url().optional(), // live Streamlit app
+  demoLabel: z.string().optional(), // button text; default is the Streamlit "may take ~30 s to wake" label
   lead: Lead.optional(),
   charts: z.array(Chart).default([]),
   // Never rendered. The leak check fails the build if this text appears in the output.
