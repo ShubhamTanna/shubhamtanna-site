@@ -1,0 +1,4 @@
+pitch_third,extra_player,balls_won_back_per_100_turnovers,full_sample_estimate,p_value,source
+Middle third,Second presser (instead of a protector),3.7,10.6,0.0002,values.json + held_out_size 0.35 (check_effect_sizes.py)
+Attacking third,One more player getting back (instead of out of play),1.6,4.7,0.008,values.json + held_out_size 0.35
+Own third,One more player getting back (instead of out of play),-2.2,-6.4,0.013,values.json + held_out_size 0.35

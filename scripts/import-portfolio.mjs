@@ -7,7 +7,7 @@
 //
 // Copies: *.csv and facts.md → content/projects/<slug>/ (old CSVs there are replaced)
 //         lead.mp4 / lead.jpg|png|webp / lead-poster.* → public/work/<slug>/
-//         screens/* (screenshots, short .mp4 clips) → public/work/<slug>/screens/, images over 2000 px wide scaled down;
+//         screens/* (screenshots, animated .gif, short .mp4 clips) → public/work/<slug>/screens/, images over 2000 px wide scaled down;
 //         screens.csv (file, alt, caption) says which ones show on the page, in order
 // It never edits the YAML: chart specs, copy and links stay as written. Exit code 1 if a column is missing.
 import fs from "node:fs";
@@ -24,6 +24,7 @@ const SOURCES = {
   "decoding-winger-playstyles": ["decoding-winger-playstyles"],
   "job-watcher": ["job-watcher"],
   "fpl-tool": ["fpl-tool"],
+  "first-rule": ["case-studies", "first-rule"],
 };
 
 const args = process.argv.slice(2);
@@ -68,6 +69,10 @@ for (const [repoDir, slug] of jobs) {
         const img = sharp(from), meta = await img.metadata();
         if ((meta.width ?? 0) > 2000) await img.resize({ width: 2000 }).toFile(to); else fs.copyFileSync(from, to);
         copied.push(`screens/${f}`);
+      } else if (/\.gif$/i.test(f)) {
+        // animated GIFs are copied as they are (resizing would drop the animation)
+        if (fs.statSync(from).size > 8e6) issues0.push(`screens/${f} is over 8 MB: compress it or make it an .mp4`);
+        fs.copyFileSync(from, to); copied.push(`screens/${f}`);
       } else if (/\.mp4$/i.test(f)) {
         if (fs.statSync(from).size > 8e6) issues0.push(`screens/${f} is over 8 MB: trim or compress it`);
         fs.copyFileSync(from, to); copied.push(`screens/${f}`);

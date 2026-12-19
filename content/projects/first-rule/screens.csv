@@ -1,0 +1,7 @@
+file,alt,caption,size
+01_turnover_brisbane_2538.png,"The live tool showing a Brisbane FC turnover at 25:38 with each defender's job and the ideal","Brisbane lose it high: three players out of the play. The ideal sends them back in their own lanes, about 5 more balls won back per 100 like it",wide
+02_turnover_auckland_3645.png,"The live tool showing an Auckland FC midfield turnover at 36:45","Midfield: one presser. The ideal adds a second",wide
+03_settled_sydney_3740_pose.png,"The live tool in settled-defence mode with an arrow for where the passer is looking","One defender moves 3.5 m and the danger of the pass drops 65%. The arrow is where the passer is looking, from body-pose data",wide
+04_team_page.png,"The whole-team view comparing each team with the league","Whole-team view: no team differs from the league once you allow for about 195 comparisons",wide
+05_league_on_one_pitch.png,"Every turnover from 20 A-League matches on one pitch, with the rule for each third","Every turnover on one pitch: get back, press with two, get back",wide
+06_settled_move.gif,"Animated pitch showing one defender moving to cut the danger of the next pass","Shape Gap: one move, the danger of the next pass falls",wide

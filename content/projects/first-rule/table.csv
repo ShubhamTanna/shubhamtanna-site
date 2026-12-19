@@ -1,0 +1,8 @@
+check,result,kept
+Turnover values on unseen matches (leave-one-match-out),Balls won back held at 0.35x the full-sample size [0.12 to 0.58]; box-entry sizes not confirmed,Kept at the smaller size; box entries as direction only
+Shape Gap against real outcomes (models that never saw the match),1.01 more box entries per 100 moments per standard deviation from best shape [0.35 to 1.67] p = 0.003,Kept
+Passer's head direction (pose),Real receiver ranked first 61% instead of 51% (615 and 664 passes),Kept
+Press rules in the attacking and own thirds,Not significant,Cut
+3-second recovery-route engine,Failed its control checks,Cut
+Players facing own goal start back sooner,p = 0.10,Cut
+Teams differing from the league,None survive about 195 comparisons,Cut

@@ -24,7 +24,8 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   const all = getPagedProjects();
   const next = all[(all.findIndex((x) => x.slug === slug) + 1) % all.length];
   const leadChart = p.lead?.kind === "chart" && p.lead.chart !== undefined ? p.lead.chart : -1;
-  const files = [...(p.demo ? [{ label: "Live demo (may take ~30 s to wake)", href: p.demo }] : []), ...(p.code ? [{ label: codeLabel(p.code), href: p.code }] : []), ...p.links];
+  const demoLabel = p.demoLabel ?? "Live demo (may take ~30 s to wake)";
+  const files = [...(p.demo ? [{ label: demoLabel, href: p.demo }] : []), ...(p.code ? [{ label: codeLabel(p.code), href: p.code }] : []), ...p.links];
   const screens = readScreens(p.slug);
   let n = 0;
   const num = () => String(++n).padStart(2, "0");
@@ -52,7 +53,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         {!story && <div className="answer2"><span>{p.answer ? "The answer" : "In one line"}</span><p>{p.answer ?? p.cardLine}</p></div>}
         {(p.demo || p.code) && (
           <div className="actions">
-            {p.demo && <a className="btn" href={p.demo} target="_blank" rel="noopener">Live demo (may take ~30 s to wake) ↗</a>}
+            {p.demo && <a className="btn" href={p.demo} target="_blank" rel="noopener">{demoLabel} ↗</a>}
             {p.code && <a className="outline" href={p.code} target="_blank" rel="noopener">{codeLabel(p.code)} ↗</a>}
           </div>
         )}
