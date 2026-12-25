@@ -39,24 +39,6 @@ did:
   - "Body-pose data: added where the passer's head points half a second before the pass."
   - Wrote every test down before running it, checked results on matches the model never saw, and cut what failed.
 results:
-  - caption: What held up
-    columns:
-      - Finding
-      - Result
-    rows:
-      - - "Middle third: second presser"
-        - About 4 more balls won back per 100 turnovers on unseen matches (10.6 in the full sample)
-      - - "Attacking third: one more player back"
-        - About 2 more balls won back, and fewer box entries
-      - - "Own third: one more player back"
-        - Fewer box entries, about 2 fewer balls won back
-      - - Already ideal
-        - 61% of turnovers
-      - - Shape Gap vs real outcomes
-        - Further from the best shape, more box entries (p = 0.003)
-      - - "Passer's head (pose)"
-        - Real receiver ranked first 61% of the time instead of 51%
-    source: facts.md (values.json, checks.json, pose_values.json in the code repo)
   - caption: Tests kept and cut
     columns:
       - Check
@@ -88,9 +70,6 @@ results:
 notes:
   - Box entries are shown as a direction only. Their size was not confirmed on unseen matches.
   - I chose the question, made the football and research decisions, and interpreted the results; I used AI assistants extensively to write and check the code under my direction.
-story:
-  title: Three players out of the play
-  text: "At 25:38 against Adelaide United, Brisbane FC lost the ball in the attacking third with three players out of the play. The ideal sends all three back goal-side, each in his own lane. In 100 turnovers like it, that's about 5 more balls won back."
 skills:
   - Football analytics
   - Tracking and body-pose data
