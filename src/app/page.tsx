@@ -35,7 +35,7 @@ export default function Home() {
       <StoryScene chapters={chapters.map((c, i) => ({
         title: c.title, text: c.text,
         stat: i === chapters.length - 1 ? "Let's talk" : c.proof[0]?.value ?? "",
-        statLabel: i === chapters.length - 1 ? site.lookingFor : c.proof[0]?.what ?? "",
+        statLabel: i === chapters.length - 1 ? "" : c.proof[0]?.what ?? "",
       }))} />
 
       <section className="workband" id="homework">

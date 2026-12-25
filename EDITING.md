@@ -38,7 +38,7 @@ Everything you need to change the words, photos and files on your site, and get 
 3. Only numbers already on the site. New numbers go into a `facts.md` first (section 8).
 4. Banned words: passionate, leveraged, synergy, results-driven, dynamic, spearheaded, journey, honed.
 5. Say "paying clients", never "families". Write the brand as **Code1o1**.
-6. **The table test:** would you say this sentence out loud to a consultant across a table? If not, rewrite it.
+6. **The table test:** would you say this sentence out loud to someone across a table? If not, rewrite it.
 
 **The read-aloud routine** (for every paragraph you rewrite)
 
@@ -117,24 +117,24 @@ All four go in **one commit** (Method B):
 
 Do these in order. 2.1–2.3 are your positioning, so write them **in one sitting** so they tell one story.
 
-### 2.1 Why consulting (the most important paragraph on the site)
+### 2.1 How I work (the paragraph under the About intro)
 - [ ] Drafted in notes
 - [ ] Read aloud
 - [ ] Committed
 
 - **On the site:** About page, the paragraph under the intro.
-- **File:** `content/about.yaml`. **Search for:** `whyConsulting:`
+- **File:** `content/about.yaml`. **Search for:** `howIWork:`
 - **Now:**
-  > Every role I've enjoyed had the same shape: an unclear problem, a decision someone had to make, and the job of getting to the answer with real numbers. Consulting is that shape, full time. I do my best work when I own a problem from a blank page, and I'd rather be stretched by hard problems than comfortable in easy ones.
+  > Every role I've enjoyed had the same shape: an unclear problem, a decision someone had to make, and the job of getting to the answer with real numbers. I do my best work when I own a problem from a blank page, and I'd rather be stretched by hard problems than comfortable in easy ones.
 - **What's weak about it:** it's general. Anyone could have written it.
 - **Write it with this structure** (3–4 sentences):
   1. **A specific moment.** e.g. the Code1o1 funnel: about 500 cold calls brought in 4–5 clients, yet all 4 home visits converted. Or being handed Yocket's no-show problem that nobody could explain.
   2. **What you did with it.** The analysis, and the decision it led to.
   3. **What you noticed about yourself.** e.g. you liked the figuring-out more than the selling.
-  4. **Why consulting is that, full time.**
+  4. **The kind of work you do best.**
 - **Format:** it's one line in the file and it contains colons, so keep the **double quotes** around the whole thing.
   ```yaml
-  whyConsulting: "Your first sentence. Your second: with a colon is fine inside quotes. Your third."
+  howIWork: "Your first sentence. Your second: with a colon is fine inside quotes. Your third."
   ```
 - **This is your interview answer.** Practise saying it after you write it.
 
@@ -146,8 +146,8 @@ Do these in order. 2.1–2.3 are your positioning, so write them **in one sittin
 - **File:** `content/site.yaml`. **Search for:** `positioning:` and `subline:`
 - **Now:**
   - `positioning: Most graduates have case studies. I have customers.`
-  - `subline: Co-founder, Code1o1 · Business Operations Intern, Yocket · Mumbai. Looking for management consulting, strategy consulting and decision analytics roles.`
-- **Decide, don't just accept:** the headline is strong and matches the Work section ("One business. The rest is practice."). Keep it only if you can defend it out loud to a consultant who has case studies. Rewrite it if it doesn't sound like you.
+  - `subline: Co-founder, Code1o1 · Business Operations Intern, Yocket · Mumbai.`
+- **Decide, don't just accept:** the headline is strong and matches the Work section ("One business. The rest is practice."). Keep it only if you can defend it out loud to someone who has case studies. Rewrite it if it doesn't sound like you.
 - **Rules:** the headline has to fit on 3 lines on a laptop, so keep it under ~60 characters. It's also the description shown in Google and link previews.
 
 ### 2.3 The Next chapter (your pitch)
@@ -192,7 +192,7 @@ Do one or two chapters per sitting. For each chapter, rewrite `pull:` (one big s
 
 - **On the site:** the big line in the dark footer of every page.
 - **File:** `content/site.yaml`. **Search for:** `closing:`
-- **Now:** `Hiring for consulting or analytics? Let's talk.`
+- **Now:** `Hiring for strategy, operations or research? Let's talk.`
 - Keep it short; it's huge on screen. Change it only if you have a better one.
 
 ---
@@ -320,8 +320,7 @@ All the words are in the `content/` folder of the repo: https://github.com/Shubh
 | Home: line under the headline | `content/site.yaml` | `subline` |
 | Home: the three numbers (14 / ~₹2.6L / ₹0) | `content/site.yaml` | `proof` (each has `value` and `label`) |
 | Home: hero photo | `content/site.yaml` | `heroPhoto` |
-| "Looking for" line (Home, Story, About) | `content/site.yaml` | `lookingFor` |
-| Dark footer headline ("Hiring for consulting…") | `content/site.yaml` | `closing` |
+| Dark footer headline ("Hiring for strategy…") | `content/site.yaml` | `closing` |
 | Email, LinkedIn, GitHub, resume link | `content/site.yaml` | `email`, `links` |
 | **Story** page and the home scroll story: six chapters | `content/story.yaml` | one block per chapter (see 1a) |
 | **Experience** page: jobs | `content/experience.yaml` | `work` |
@@ -329,7 +328,7 @@ All the words are in the `content/` folder of the repo: https://github.com/Shubh
 | Experience: photo strip at the top | `content/experience.yaml` | `photos` |
 | **About** page: intro paragraph | `content/about.yaml` | `lede` |
 | About: longer paragraphs | `content/about.yaml` | `body` |
-| About: why consulting | `content/about.yaml` | `whyConsulting` |
+| About: how I work | `content/about.yaml` | `howIWork` |
 | About: Education / Based in / Languages / Tools | `content/about.yaml` | `facts` |
 | About: Off the clock (Football, Motorcycles, Cats) | `content/about.yaml` | `off` |
 | About: **Now** section (building, learning, log) | `content/about.yaml` | `now` (see section 5 and workbook A5) |

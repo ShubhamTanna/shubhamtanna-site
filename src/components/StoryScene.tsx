@@ -59,7 +59,7 @@ export default function StoryScene({ chapters }: { chapters: Ch[] }) {
                   <div key={c.title} className={`det${!live || k === i ? " cur" : ""}`}>
                     <span className="mono">{n(k)} / 06 · {c.title}</span>
                     <b className="stat">{c.stat}</b>
-                    <span className="statl">{c.statLabel}</span>
+                    {c.statLabel && <span className="statl">{c.statLabel}</span>}
                     <p>{c.text}</p>
                   </div>
                 ))}

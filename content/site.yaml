@@ -9,7 +9,7 @@ links:
   github: "https://github.com/ShubhamTanna"
   resume: /resume.pdf
 positioning: I learn by solving real business problems. So far, it’s paid off.
-subline: Co-founder, Code1o1 · Business Operations Intern, Yocket · Mumbai. Looking for Management Consulting, Strategy Consulting, and Decision Analytics roles.
+subline: Co-founder, Code1o1 · Business Operations Intern, Yocket · Mumbai.
 proof:
   - value: "14"
     label: paying clients
@@ -20,5 +20,4 @@ proof:
 heroPhoto:
   src: /img/hero.jpg
   alt: Shubham Tanna in a grey suit
-lookingFor: Management consulting · Strategy consulting · Decision analytics
 closing: Hiring for strategy, operations or research? Let's talk.

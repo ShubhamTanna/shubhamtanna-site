@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { getChapters, getSite } from "@/lib/content";
+import { getChapters } from "@/lib/content";
 import { Jump, Todo, keepCase } from "@/components/bits";
 import StoryIndex from "@/components/StoryIndex";
 
@@ -9,7 +9,6 @@ export const metadata: Metadata = { title: "Story", description: "Build, sell, t
 
 export default function StoryPage() {
   const chapters = getChapters();
-  const site = getSite();
   const last = chapters.length - 1;
   return (
     <div className="wrap">
@@ -39,7 +38,7 @@ export default function StoryPage() {
                 </div>
               </div>
               {i === last ? (
-                <div className="proofrow cta"><a className="ptile" href="#contact"><div><b>Open to work</b><p className="what" style={{ margin: "8px 0 0" }}>{site.lookingFor}.</p></div><span className="act">Let&apos;s talk →</span></a></div>
+                <div className="proofrow cta"><a className="ptile" href="#contact"><div><b>Open to work</b></div><span className="act">Let&apos;s talk →</span></a></div>
               ) : (
                 <div className="proofrow">
                   {c.proof.map((t) => {
