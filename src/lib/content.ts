@@ -106,7 +106,6 @@ const Site = z.object({
   positioning: z.string(), subline: z.string(),
   proof: z.array(Stat),
   heroPhoto: Photo,
-  lookingFor: z.string(),
   closing: z.string(),
 });
 const Chapter = z.object({
@@ -128,7 +127,7 @@ const Stage = z.enum(["Idea", "Building", "Testing", "Live"]);
 /** Now items still being worked on (Live ones are shipped and stay listed as proof, not as in-progress work). */
 export const inProgress = <T extends { stage: string }>(items: T[]) => items.filter((b) => b.stage !== "Live");
 const About = z.object({
-  photo: Photo, lede: z.string(), body: z.array(z.string()), whyConsulting: z.string().default(""),
+  photo: Photo, lede: z.string(), body: z.array(z.string()), howIWork: z.string().default(""),
   facts: z.array(z.object({ label: z.string(), value: z.string() })),
   off: z.array(z.object({ title: z.string(), text: z.string(), photo: z.string() })),
   now: z.object({

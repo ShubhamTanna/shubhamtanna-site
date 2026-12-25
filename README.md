@@ -1,6 +1,6 @@
 # shubhamtanna.in
 
-Personal site of Shubham Tanna: consulting, strategy and decision analytics. Next.js on Vercel.
+Personal site of Shubham Tanna. Next.js on Vercel.
 
 ## Editing the words (no code needed)
 
@@ -11,7 +11,7 @@ All text lives in `content/`. Edit a file on GitHub, commit, and Vercel redeploy
 | `content/site.yaml` | Headline, subline, the three hero numbers, email, LinkedIn, GitHub |
 | `content/story.yaml` | The six chapters: short text, longer story (`long`), pull quote, photo, proof tiles |
 | `content/experience.yaml` | Work roles and leadership |
-| `content/about.yaml` | Intro, why consulting, Off the clock, and the monthly **Now** section |
+| `content/about.yaml` | Intro, how I work, Off the clock, and the monthly **Now** section |
 | `content/projects/<slug>.yaml` | One file per project. `tier: 1` full page, `2` short page, `3` one line in Smaller builds |
 | `content/projects/<slug>/` | That project's chart CSVs and `facts.md` |
 

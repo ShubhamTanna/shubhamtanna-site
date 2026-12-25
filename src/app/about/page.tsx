@@ -18,7 +18,7 @@ export default function AboutPage() {
           <h1 className="d">Hi, I&apos;m Shubham.</h1>
           <p className="lede">{a.lede}</p>
           {a.body.map((p, i) => <p key={i}>{p}</p>)}
-          {a.whyConsulting ? <p>{a.whyConsulting}</p> : <Todo>Your words: why consulting, in two or three lines.</Todo>}
+          {a.howIWork ? <p>{a.howIWork}</p> : <Todo>Your words: how you like to work, in two or three lines.</Todo>}
           <div className="abfacts">{a.facts.map((f) => <div key={f.label}><span>{f.label}</span><p>{f.value}</p></div>)}</div>
         </div>
       </div>
@@ -28,7 +28,6 @@ export default function AboutPage() {
 
       <SecHead id="now" eyebrow="Currently" title="What I'm building right now." />
       <div className="statusbar">
-        <div><span>Looking for</span><p>{site.lookingFor}</p></div>
         <div><span>Based in</span><p>{site.location.split(",")[0]}</p></div>
         <div><span>In progress</span><p>{inProgress(a.now.building).length} projects</p></div>
         <div><span>Updated</span><p>{monthName(a.now.updated)}</p></div>
